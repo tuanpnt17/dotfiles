@@ -1,20 +1,18 @@
 import catppuccin
 
-theme_mode = 'dark'
-
 config.load_autoconfig()
 # config.source('gruvbox.py')
 c.content.blocking.method = "adblock"
 c.editor.command = ["vim", "{}"]
 c.fonts.web.size.default = 20
 
-catppuccin.setup(c, 'mocha' if theme_mode == 'dark' else 'latte', True)
+catppuccin.setup(c, 'mocha', True)
 
 # dark mode setup
-c.colors.webpage.darkmode.enabled = (theme_mode == 'dark')
+c.colors.webpage.darkmode.enabled = True
 c.colors.webpage.darkmode.algorithm = 'lightness-cielab'
 c.colors.webpage.darkmode.policy.images = 'never'
-config.set('colors.webpage.darkmode.enabled', (theme_mode == 'dark'), 'file://*')
+config.set('colors.webpage.darkmode.enabled', True, 'file://*')
 
 # styles, cosmetics
 c.tabs.padding = {'top': 5, 'bottom': 5, 'left': 9, 'right': 9}
