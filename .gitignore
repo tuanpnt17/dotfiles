@@ -19,8 +19,8 @@ nvim/.config/nvim/local/
 nvim-pack-lock.json
 __pycache__/
 
-# Windows binaries downloaded by scripts/Setup-Config.ps1 (not tracked)
-scripts/tools/
+# Windows binaries downloaded by scripts/windows/Setup-Config.ps1 (not tracked)
+scripts/windows/tools/
 
 # ~/.gitignore_global ignores .claude; this package is the exception
 !/claude/.claude/

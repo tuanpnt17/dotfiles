@@ -1,5 +1,5 @@
 general:
-  startup_commands: ['shell-exec %USERPROFILE%\dotfiles\scripts\tools\tacky-borders.exe']
+  startup_commands: ['shell-exec %USERPROFILE%\dotfiles\scripts\windows\tools\tacky-borders.exe']
   shutdown_commands: []
   config_reload_commands: []
   focus_follows_cursor: false

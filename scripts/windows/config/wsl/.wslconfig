@@ -1,0 +1,12 @@
+[wsl2]
+memory=14GB
+processors=12
+swap=9GB
+# needed: PowerShell reaches dockerd in WSL via DOCKER_HOST=tcp://localhost:2375
+localhostForwarding=true
+firewall=false
+debugConsole=false
+
+[experimental]
+autoMemoryReclaim=gradual
+sparseVhd=true

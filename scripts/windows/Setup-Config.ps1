@@ -9,9 +9,10 @@
         config\windows-terminal\        -> Windows Terminal LocalState\settings.json
         config\glazewm\                 -> ~\.glzr\glazewm\        (config.yaml)
         config\tacky-borders\           -> ~\.config\tacky-borders\ (config.yaml)
+        config\wsl\                     -> ~\.wslconfig            (WSL2 VM settings)
 
     tacky-borders is not on winget: the latest release is downloaded from GitHub into
-    .\tools (git-ignored). GlazeWM starts it from %USERPROFILE%\dotfiles\scripts\tools,
+    .\tools (git-ignored). GlazeWM starts it from %USERPROFILE%\dotfiles\scripts\windows\tools,
     so clone the repo to ~\dotfiles.
 
     To add a tool: put its file under .\config and add one line to $Mappings.
@@ -30,11 +31,12 @@
     pwsh .\Setup-Config.ps1 -Backup
 
     # New machine: clone dotfiles to ~\dotfiles, run Install-Apps.ps1, then:
-    pwsh ~\dotfiles\scripts\Setup-Config.ps1
+    pwsh ~\dotfiles\scripts\windows\Setup-Config.ps1
 
 .NOTES
     - Must be run in PowerShell 7 (pwsh), not Windows PowerShell 5.1.
-    - Lives in the dotfiles repo (~\dotfiles\scripts). Not a stow package, so `make` ignores it.
+    - Lives in the dotfiles repo (~\dotfiles\scripts\windows). Not a stow package, so `make` ignores it.
+    - The WSL side (Arch) is set up separately: see ..\archlinux\.
 #>
 
 [CmdletBinding()]
@@ -82,6 +84,7 @@ $Mappings = @(
     @{ Src = 'windows-terminal\settings.json';                      Dst = $WtSettings }
     @{ Src = 'glazewm\config.yaml';                                 Dst = Join-Path $env:USERPROFILE '.glzr\glazewm\config.yaml' }
     @{ Src = 'tacky-borders\config.yaml';                           Dst = Join-Path $env:USERPROFILE '.config\tacky-borders\config.yaml' }
+    @{ Src = 'wsl\.wslconfig';                                      Dst = Join-Path $env:USERPROFILE '.wslconfig' }
 )
 
 # ---------------------------------------------------------------------------
@@ -203,4 +206,5 @@ Write-Host "`nNext steps:" -ForegroundColor Cyan
 Write-Host '  - Restart Windows Terminal to load the new profile and font.'
 Write-Host '  - Restart GlazeWM (quit + start again; startup_commands do not run on alt+shift+r reload) so it launches tacky-borders.'
 Write-Host '  - If $PROFILE was skipped (e.g. synced by OneDrive), check it dot-sources ~\.config\powershell\user_profile.ps1'
-Write-Host '  - Update DOCKER_HOST in $PROFILE (the WSL IP changes per machine).'
+Write-Host '  - If .wslconfig changed: wsl --shutdown, then reopen WSL to apply it.'
+Write-Host '  - Set up the Arch WSL side: see ~\dotfiles\scripts\archlinux\README.md'

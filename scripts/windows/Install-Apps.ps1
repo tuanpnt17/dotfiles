@@ -149,6 +149,8 @@ $Apps = [ordered]@{
 
     Productivity = @(
         'Anthropic.Claude'
+        'Bitwarden.Bitwarden'                    # password manager (desktop)
+        'Bitwarden.CLI'                          # 'bw' command
         'Obsidian.Obsidian'
         'Xmind.Xmind'
         'ahrm.sioyek'                            # PDF reader
@@ -276,4 +278,4 @@ Write-Host "`nNext steps:" -ForegroundColor Cyan
 Write-Host '  - Restart the terminal (or reboot) so PATH changes take effect.'
 Write-Host '  - Verify:   dotnet --version; java -version; node -v; npm -v; go version; python --version'
 Write-Host '  - Rust:     rustup default stable; cargo --version'
-Write-Host '  - WSL:      wsl --install -d Ubuntu'
+Write-Host '  - WSL:      wsl --install -d archlinux   (then see scripts/archlinux/)'
