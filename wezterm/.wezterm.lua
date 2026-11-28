@@ -6,8 +6,11 @@ local is_windows = wezterm.target_triple:find("windows") ~= nil
 local brightness = 0.05
 local font_size = is_windows and 13 or 11
 
-local wallpaper_dir = is_windows and (os.getenv("USERPROFILE") .. "\\Wallpapers")
-  or (os.getenv("HOME") .. "/Pictures/Wallpapers")
+-- Wallpapers live in the repo's bg/ folder. The config is copied or symlinked
+-- into $HOME, so locate the repo via $DOTFILES (fallback: ~/dotfiles) on every OS.
+local home = os.getenv(is_windows and "USERPROFILE" or "HOME")
+local dotfiles = os.getenv("DOTFILES") or (home .. "/dotfiles")
+local wallpaper_dir = dotfiles .. "/bg"
 
 -- "" = no background; then every file in wallpaper_dir, cycled with CTRL+SHIFT+B
 local images = { "" }
