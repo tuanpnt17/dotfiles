@@ -1,88 +1,105 @@
----@diagnostic disable: unused-function
-return {
-  {
-    "nvim-lualine/lualine.nvim",
-    opts = function(_, opts)
-      local clients_lsp = function()
-        local clients = vim.lsp.get_clients()
-        if next(clients) == nil then
-          return ""
-        end
+local busy = {}
 
-        local c = {}
-        for _, client in pairs(clients) do
-          table.insert(c, client.name)
-        end
-        return " " .. table.concat(c, "|")
-      end
+vim.api.nvim_create_autocmd("LspProgress", {
+  callback = function(args)
+    local id = args.data.client_id
+    local kind = args.data.params.value.kind
+    local delta = kind == "begin" and 1 or kind == "end" and -1 or 0
+    busy[id] = math.max((busy[id] or 0) + delta, 0)
+    vim.cmd.redrawstatus()
+  end,
+})
 
-      opts.options = {
-        theme = "auto",
-        globalstatus = true,
-        component_separators = { left = "", right = "" },
-        section_separators = { left = "", right = "" },
-      }
+vim.api.nvim_create_autocmd("LspDetach", {
+  callback = function(args)
+    busy[args.data.client_id] = nil
+  end,
+})
 
-      local LazyVim = require("lazyvim.util")
-      local icons = LazyVim.config.icons
-      vim.o.laststatus = vim.g.lualine_laststatus
+local function clients_lsp()
+  local names = {}
+  for _, client in pairs(vim.lsp.get_clients({ bufnr = 0 })) do
+    if (busy[client.id] or 0) == 0 then
+      table.insert(names, client.name)
+    end
+  end
 
-      -- Left sections (lualine_a, lualine_b, lualine_c)
-      opts.sections.lualine_a = {
-        { "mode" },
-      }
-      opts.sections.lualine_b = {
-        { "branch", icon = "" },
-      }
-      opts.sections.lualine_c = {
-        LazyVim.lualine.root_dir(),
-        {
-          "diagnostics",
-          symbols = {
-            error = icons.diagnostics.Error,
-            warn = icons.diagnostics.Warn,
-            info = icons.diagnostics.Info,
-            hint = icons.diagnostics.Hint,
-          },
-        },
-        { "filetype",                   icon_only = true, separator = "", padding = { left = 1, right = 0 } },
-        { LazyVim.lualine.pretty_path() },
-      }
+  if #names == 0 then
+    return ""
+  end
+  return " " .. table.concat(names, "|")
+end
 
-      -- Right sections (lualine_x, lualine_y, lualine_z)
-      opts.sections.lualine_x = {
-        -- clients_lsp,
-        {
-          "diff",
-          symbols = {
-            added = icons.git.added,
-            modified = icons.git.modified,
-            removed = icons.git.removed,
-          },
-          source = function()
-            local gitsigns = vim.b.gitsigns_status_dict
-            if gitsigns then
-              return {
-                added = gitsigns.added,
-                modified = gitsigns.changed,
-                removed = gitsigns.removed,
-              }
-            end
-          end,
-          padding = { left = 1, right = 1 },
-        },
-      }
+local function pretty_path()
+  local path = vim.fn.expand("%:~:.")
+  if path == "" then
+    return "[No Name]"
+  end
+  return path
+end
 
-      opts.sections.lualine_y = {
-        { "progress", separator = " ", icon = "", padding = { left = 1, right = 0 } },
-        { "location", padding = { left = 0, right = 1 } },
-      }
+local function git_root_folder()
+  local root = vim.fs.root(0, ".git")
+  if not root then
+    return ""
+  end
+  return " " .. vim.fn.fnamemodify(root, ":t")
+end
 
-      opts.sections.lualine_z = {
-        function()
-          return " " .. os.date("%R")
-        end,
-      }
-    end,
+require("lualine").setup({
+  options = {
+    theme = "auto",
+    globalstatus = true,
+    component_separators = { left = "", right = "" },
+    section_separators = { left = "", right = "" },
   },
-}
+  sections = {
+    lualine_a = {
+      { "mode" },
+    },
+    lualine_b = {
+      { "branch", icon = "" },
+    },
+    lualine_c = {
+      {
+        "diagnostics",
+        symbols = {
+          error = " ",
+          warn = " ",
+          info = " ",
+          hint = " ",
+        },
+      },
+      { "filetype", icon_only = true, separator = "", padding = { left = 1, right = 0 } },
+      { pretty_path },
+    },
+    lualine_x = {
+      clients_lsp,
+      {
+        "diff",
+        symbols = {
+          added = "+",
+          modified = "~",
+          removed = "-",
+        },
+        source = function()
+          local gitsigns = vim.b.gitsigns_status_dict
+          if gitsigns then
+            return {
+              added = gitsigns.added,
+              modified = gitsigns.changed,
+              removed = gitsigns.removed,
+            }
+          end
+        end,
+      },
+    },
+    lualine_y = {
+      { "progress", separator = " ", icon = "", padding = { left = 1, right = 0 } },
+      { "location", padding = { left = 0, right = 1 } },
+    },
+    lualine_z = {
+      git_root_folder,
+    },
+  },
+})

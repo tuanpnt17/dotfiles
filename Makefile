@@ -1,0 +1,82 @@
+# Dotfiles.
+# HOME_PKGS    -> managed with GNU Stow (symlinked into $HOME), every machine.
+# DESKTOP_PKGS -> Linux desktop only (Hyprland etc.): `make desktop`.
+# wezterm      -> WSL: plain copy into the Windows home (WezTerm.exe can't follow
+#                 WSL symlinks). Linux: a normal stow package.
+# win32yank    -> WSL only; fetched binary, see the win32yank target below.
+
+DOTFILES     := $(CURDIR)
+HOME_TARGET  := $(HOME)
+IS_WSL       := $(shell grep -qi microsoft /proc/version 2>/dev/null && echo 1)
+WIN_PROFILE  := $(if $(IS_WSL),$(shell /mnt/c/Windows/System32/cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r'))
+WIN_HOME     ?= $(if $(WIN_PROFILE),$(shell wslpath '$(WIN_PROFILE)'))
+
+HOME_PKGS    := nvim tmux zsh starship bin
+DESKTOP_PKGS := bat eza ghostty hypr kitty qutebrowser waybar yazi zathura
+
+STOW := stow --dir=$(DOTFILES)
+
+.PHONY: help install desktop wezterm win32yank restow uninstall $(HOME_PKGS) $(DESKTOP_PKGS)
+
+help:
+	@echo "make install    - stow $(HOME_PKGS) + wezterm (+ win32yank on WSL)"
+	@echo "make desktop    - stow Linux desktop packages: $(DESKTOP_PKGS)"
+	@echo "make <pkg>      - stow one package"
+	@echo "make wezterm    - WSL: copy to Windows home; Linux: stow"
+	@echo "make win32yank  - fetch the clipboard bridge -> $(WIN32YANK_BIN) (WSL)"
+	@echo "make restow     - re-stow all \$$HOME packages (fix drifted links)"
+	@echo "make uninstall  - remove all \$$HOME symlinks"
+	@echo "Add DRYRUN=1 to preview stow, e.g. 'make install DRYRUN=1'"
+
+# DRYRUN=1 -> pass -n -v (simulate + verbose) to stow
+STOWFLAGS := $(if $(DRYRUN),-n -v,)
+
+install: $(HOME_PKGS) wezterm $(if $(IS_WSL),win32yank)
+
+desktop: $(DESKTOP_PKGS)
+
+$(HOME_PKGS) $(DESKTOP_PKGS):
+	$(STOW) --target=$(HOME_TARGET) $(STOWFLAGS) $@
+
+# WSL: plain copy (WezTerm on Windows can't follow WSL symlinks). Linux: stow.
+wezterm:
+ifeq ($(IS_WSL),1)
+	@test -n "$(WIN_HOME)" || { echo "WIN_HOME not detected; run: make wezterm WIN_HOME=/mnt/c/Users/<you>"; exit 1; }
+	cp $(DOTFILES)/wezterm/.wezterm.lua $(WIN_HOME)/.wezterm.lua
+	@echo "wezterm config copied -> $(WIN_HOME)/.wezterm.lua"
+else
+	$(STOW) --target=$(HOME_TARGET) $(STOWFLAGS) wezterm
+endif
+
+# The WSL -> Windows clipboard bridge. bin/.local/bin/wl-{copy,paste} prefer
+# WSLg's real wl-clipboard and only fall back to this, but nvim's vim.g.clipboard
+# execs win32yank.exe by name, so without it every yank and paste in nvim breaks.
+# It's a 1.1M PE binary, not config, so it isn't tracked here — we fetch a pinned
+# release and verify it before installing.
+WIN32YANK_VER     := v0.1.1
+WIN32YANK_URL     := https://github.com/equalsraf/win32yank/releases/download/$(WIN32YANK_VER)/win32yank-x64.zip
+WIN32YANK_ZIP_SHA := 247c9a05b94387a884b49d3db13f806b1677dfc38020f955f719be6902260cd6
+WIN32YANK_EXE_SHA := dade5ae8b0bc1c029d18f260e30be1e89a3b9512bcc2904c038be75e80b02ff4
+WIN32YANK_BIN     := $(HOME)/.local/bin/win32yank.exe
+
+win32yank:
+	@if [ -x "$(WIN32YANK_BIN)" ] && \
+	    echo "$(WIN32YANK_EXE_SHA)  $(WIN32YANK_BIN)" | sha256sum -c --status -; then \
+		echo "win32yank $(WIN32YANK_VER) already installed -> $(WIN32YANK_BIN)"; \
+	else \
+		set -e; \
+		tmp=$$(mktemp -d); \
+		trap 'rm -rf "$$tmp"' EXIT; \
+		curl -fsSL -o "$$tmp/win32yank.zip" "$(WIN32YANK_URL)"; \
+		echo "$(WIN32YANK_ZIP_SHA)  $$tmp/win32yank.zip" | sha256sum -c --status -; \
+		unzip -qo "$$tmp/win32yank.zip" win32yank.exe -d "$$tmp"; \
+		mkdir -p "$(dir $(WIN32YANK_BIN))"; \
+		install -m 755 "$$tmp/win32yank.exe" "$(WIN32YANK_BIN)"; \
+		echo "win32yank $(WIN32YANK_VER) installed -> $(WIN32YANK_BIN)"; \
+	fi
+
+restow:
+	$(STOW) --target=$(HOME_TARGET) --restow $(STOWFLAGS) $(HOME_PKGS)
+
+uninstall:
+	$(STOW) --target=$(HOME_TARGET) --delete $(STOWFLAGS) $(HOME_PKGS)

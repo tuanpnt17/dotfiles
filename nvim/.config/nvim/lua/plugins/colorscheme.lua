@@ -1,24 +1,19 @@
-return {
-  {
-    "catppuccin/nvim",
-    name = "catppuccin",
-    priority = 1000,
-    opts = {
-      flavor = "mocha",              -- latte, frappe, macchiato, mocha
-      transparent_background = true, -- disables setting the background color.
-      float = {
-        transparent = true,          -- enable transparent floating windows
-        solid = false,               -- use solid styling for floating windows, see |winborder|
-      },
-      integrations = {
-        roslyn = true,
-      }
-    }
+local scheme = "catppuccin"
+
+require("catppuccin").setup({
+  flavour = "mocha",
+  transparent_background = true,
+  float = {
+    transparent = true,
+    solid = false,
   },
-  {
-    "LazyVim/LazyVim",
-    opts = {
-      colorscheme = "catppuccin",
-    },
-  },
-}
+})
+
+require("everforest").setup({
+  background = "medium",
+  transparent_background_level = 2,
+  italics = true,
+  float_style = "dim",
+})
+
+vim.cmd.colorscheme(scheme)

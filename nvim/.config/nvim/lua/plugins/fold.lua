@@ -1,23 +1,18 @@
-return {
-  {
-    "chrisgrieser/nvim-origami",
-    event = "VeryLazy",
-    opts = {
-      foldtext = {
-        enabled = true,
-        padding = 3,
-        lineCount = {
-          template = "󰦸 %d lines", -- `%d` is replaced with the number of folded lines
-          hlgroup = "Comment",
-        },
-        diagnosticsCount = true, -- uses hlgroups and icons from `vim.diagnostic.config().signs`
-        gitsignsCount = true,    -- requires `gitsigns.nvim`
-        disableOnFt = { "snacks_picker_input" }, ---@type string[]
-      },
-      autoFold = {
-        enabled = false,
-        kinds = { "comment", "imports", "region" }, ---@type lsp.FoldingRangeKind[]
-      },
-    }, -- needed even when using default config
+require("origami").setup({
+  foldtext = {
+    enabled = true,
+    padding = { width = 3 },
+    lineCount = {
+      template = "󰦸 %d lines",
+      hlgroup = "Comment",
+    },
+    diagnosticsCount = true,
+    gitsignsCount = true,
+    disableOnFt = { "snacks_picker_input" },
   },
-}
+  autoFold = {
+    enabled = false,
+    kinds = { "comment", "imports", "region" },
+  },
+  foldKeymaps = { setup = false },
+})
