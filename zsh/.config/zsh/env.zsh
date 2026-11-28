@@ -8,14 +8,9 @@ else
   export EDITOR='nvim'
 fi
 
-# ==== NodeJS ====
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
-
 # ==== Dotnet ====
-export DOTNET_ROOT=$HOME/.dotnet
-export PATH=$PATH:$HOME/.dotnet:$HOME/.dotnet/tools
+export DOTNET_ROOT=/usr/share/dotnet  # pacman dotnet-sdk
+export PATH=$PATH:$HOME/.dotnet/tools
 export PATH="$HOME/.aspire/bin:$PATH"
 export ASPNETCORE_ENVIRONMENT=Development
 

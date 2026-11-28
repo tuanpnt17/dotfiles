@@ -1,0 +1,59 @@
+# Packages, one per line, installed by install.sh via yay (repo + AUR) with --needed.
+
+# base
+base-devel
+git
+git-lfs
+stow
+make
+unzip
+wget
+openssh
+man-db
+man-pages
+
+# shell + cli
+zsh
+starship
+neovim
+tmux
+fzf
+ripgrep
+fd
+bat
+eza
+zoxide
+yazi
+lazygit
+diffnav
+jq
+just
+btop
+
+# docker
+docker
+docker-compose
+docker-buildx
+lazydocker
+socat
+
+# dev: languages + tooling
+nodejs-lts-jod
+npm
+rustup
+python
+jdk21-openjdk
+bun
+deno
+zig
+lua
+luarocks
+azure-cli
+
+# AUR
+wslu
+claude-code
+openspec
+lazyjournal
+dotnet-sdk-10.0-bin
+aspnet-runtime-10.0-bin
