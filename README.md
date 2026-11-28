@@ -27,7 +27,7 @@ Want to see what it will do first? Add `DRYRUN=1`, e.g. `make install DRYRUN=1`.
 
 ## Packages
 
-- **Core:** `nvim` (Neovim 0.12+, vim.pack) · `tmux` · `zsh` · `starship` · `bin` (`tms`, `wl-copy`, `wl-paste`) · `wezterm`
+- **Core:** `nvim` (Neovim 0.12+, vim.pack) · `tmux` · `zsh` · `starship` · `bin` (`tms`, `wl-copy`, `wl-paste`) · `wezterm` · `lazygit` · `claude` (`~/.claude` settings, CLAUDE.md, agents, commands, hooks, skills)
 - **Desktop:** `bat` · `eza` · `ghostty` · `hypr` · `kitty` · `qutebrowser` · `waybar` · `yazi` · `zathura`
 - **Not linked:** `docker/compose.yaml` · `scripts/` (Windows, see below)
 

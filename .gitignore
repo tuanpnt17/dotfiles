@@ -21,3 +21,10 @@ __pycache__/
 
 # Windows binaries downloaded by scripts/Setup-Config.ps1 (not tracked)
 scripts/tools/
+
+# ~/.gitignore_global ignores .claude; this package is the exception
+!/claude/.claude/
+*:Zone.Identifier
+
+# Claude skill deps (npm install inside the skill)
+node_modules/

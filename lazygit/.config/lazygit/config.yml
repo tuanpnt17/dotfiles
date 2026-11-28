@@ -1,0 +1,17 @@
+customCommands:
+  # Claude writes a commit message from the staged diff, then opens the editor
+  # (nvim) to review. Press in the Files panel. Save (:wq) to commit, quit empty
+  # to abort.
+  - key: "<c-a>"
+    context: "files"
+    description: "Claude: generate commit message"
+    output: terminal
+    command: |
+      if git diff --cached --quiet; then
+        echo "Nothing staged — stage files first (space)."; sleep 1.5;
+      else
+        MSGFILE="$(git rev-parse --git-dir)/CLAUDE_COMMIT_MSG";
+        git diff --cached | claude -p --strict-mcp-config \
+          "Write a git commit message for this staged diff. Use Conventional Commits style (feat/fix/docs/refactor/chore/...). Output ONLY the commit message: a summary line under 72 chars, then a blank line and concise bullet points only if useful. No code fences, no preamble." \
+          > "$MSGFILE" && git commit -e -F "$MSGFILE";
+      fi

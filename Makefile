@@ -11,7 +11,7 @@ IS_WSL       := $(shell grep -qi microsoft /proc/version 2>/dev/null && echo 1)
 WIN_PROFILE  := $(if $(IS_WSL),$(shell /mnt/c/Windows/System32/cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r'))
 WIN_HOME     ?= $(if $(WIN_PROFILE),$(shell wslpath '$(WIN_PROFILE)'))
 
-HOME_PKGS    := nvim tmux zsh starship bin bat eza yazi
+HOME_PKGS    := nvim tmux zsh starship bin bat eza yazi lazygit claude
 DESKTOP_PKGS := ghostty hypr kitty qutebrowser waybar zathura
 
 STOW := stow --dir=$(DOTFILES)
