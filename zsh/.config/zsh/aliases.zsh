@@ -2,6 +2,7 @@
 alias lzd="lazydocker"
 alias lg="lazygit"
 alias b="bat"
+alias y="yazi"
 alias vim="nvim"
 alias v="nvim"
 alias ls='eza -lh --group-directories-first --icons=auto'
