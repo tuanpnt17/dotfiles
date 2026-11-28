@@ -1,0 +1,360 @@
+general:
+  startup_commands: ['shell-exec %USERPROFILE%\dotfiles\scripts\tools\tacky-borders.exe']
+  shutdown_commands: []
+  config_reload_commands: []
+  focus_follows_cursor: false
+  toggle_workspace_on_refocus: false
+  cursor_jump:
+    enabled: true
+    trigger: 'monitor_focus' # monitor_focus | window_focus
+  hide_method: 'cloak'
+  show_all_in_taskbar: true
+
+gaps:
+  scale_with_dpi: true
+  inner_gap: '10px'
+  outer_gap:
+    top: '7px'
+    right: '7px'
+    bottom: '7px'
+    left: '7px'
+
+window_effects:
+  focused_window:
+    border:
+      enabled: false
+      color: '#f5c2e7'
+    hide_title_bar:
+      enabled: false
+    corner_style:
+      enabled: true
+      style: 'rounded'
+    transparency:
+      enabled: false
+      opacity: '98%'
+
+  other_windows:
+    border:
+      enabled: false
+      color: '#585b70'
+    hide_title_bar:
+      enabled: false
+    corner_style:
+      enabled: true
+      style: 'rounded'
+    transparency:
+      enabled: false
+      opacity: '95%'
+
+window_behavior:
+  initial_state: 'tiling' # 'tiling', 'floating'.
+  state_defaults:
+    floating:
+      centered: true
+      shown_on_top: false
+
+    fullscreen:
+      maximized: false
+      shown_on_top: false
+
+workspaces:
+  # ── External (ViewSonic) ── change &ext once to remap the whole group
+  - name: 'C' # Coding
+    bind_to_monitor: &ext 0
+  - name: 'V' # Visual
+    bind_to_monitor: *ext
+  - name: 'D' # Document
+    bind_to_monitor: *ext
+  - name: 'M' # Teams
+    bind_to_monitor: *ext
+
+  # ── Internal (Laptop) ──
+  - name: 'A' # Auto
+    bind_to_monitor: &int 1
+  - name: 'B' # Browser
+    bind_to_monitor: *int
+  - name: 'E' # Edge
+    bind_to_monitor: *int
+  - name: 'G' # General
+    bind_to_monitor: *int
+  - name: 'N' # Note
+    bind_to_monitor: *int
+  - name: 'S' # Social
+    bind_to_monitor: *int
+  - name: 'X' # Extra
+    bind_to_monitor: *int
+  - name: 'W' # Work
+    bind_to_monitor: *int
+
+window_rules:
+  - commands: ['ignore']
+    match:
+      - window_process: { equals: 'zebar' }
+      - window_process: { equals: 'goldendict' }
+      - window_process: { equals: 'msrdc' }
+      - window_process: { equals: 'lookapp' }
+      - window_process: { equals: 'QuickLook' }
+      - window_process: { equals: 'ONENOTE' }
+      - window_process: { regex: 'explorer' }
+      - window_process: { regex: 'ShellExperienceHost' }
+      - window_process: { regex: 'CredentialUIBroker' }
+
+      # Ignores picture-in-picture windows for browsers.
+      - window_title: { regex: '[Pp]icture.in.[Pp]icture' }
+        window_class: { regex: 'Chrome_WidgetWin_1|MozillaDialogClass' }
+
+      - window_process: { regex: 'StartMenuExperienceHost' }
+      - window_process: { regex: 'SearchHost' }
+      - window_process: { regex: 'SearchApp' }
+
+      - window_process: { equals: 'devenv' }
+        window_title: { regex: 'Search' }
+
+      - window_class: { regex: '32770' }
+
+      # Ignore rules for various 3rd-party apps.
+      - window_process: { equals: 'PowerToys' }
+        window_class: { regex: 'HwndWrapper\[PowerToys\.PowerAccent.*?\]' }
+      - window_process: { equals: 'PowerToys' }
+        window_title: { regex: '.*? - Peek' }
+      - window_process: { equals: 'Lively' }
+        window_class: { regex: 'HwndWrapper' }
+      - window_process: { equals: 'EXCEL' }
+        window_class: { not_regex: 'XLMAIN' }
+      - window_process: { equals: 'WINWORD' }
+        window_class: { not_regex: 'OpusApp' }
+      - window_process: { equals: 'POWERPNT' }
+        window_class: { not_regex: 'PPTFrameClass' }
+
+      # Teams auxiliary windows: incoming call popup, minimized meeting
+      # thumbnail, screen sharing toolbar — float freely, don't tile into M.
+      - window_process: { equals: 'ms-teams' }
+        window_title: { regex: 'Meeting compact view|Screen sharing toolbar|Microsoft Teams Notification' }
+
+  # SSMS modal dialogs (e.g. "Save changes to the following items?") must stay
+  # unmanaged: if GlazeWM moves/cloaks them, the main window is blocked by an invisible popup.
+  - commands: ['ignore']
+    match:
+      - window_process: { regex: '(?i)^ssms$' }
+        window_title: { regex: '^Save changes' }
+
+  # SSMS: main window tiles; splash / Connect / other dialogs float.
+  # ponytail: matches main window by title; if a dialog tiles or main floats, check its title with `glazewm query windows`.
+  - commands: ['set-floating --centered']
+    match:
+      - window_process: { regex: '(?i)^ssms$' }
+        window_title: { not_regex: 'Microsoft SQL Server Management Studio' }
+
+  - run_once: true
+    commands: ["move --workspace D", "focus --workspace D"]
+    match:
+      - window_process: { regex: '(?i)^ssms$' }
+        window_title: { regex: 'Microsoft SQL Server Management Studio' }
+
+  # Sioyek: hide the white title bar (dark mode only recolors the page).
+  - commands: ['set-title-bar-visibility hidden']
+    match:
+      - window_process: { equals: 'sioyek' }
+
+  - run_once: true
+    commands: ["move --workspace B", "focus --workspace B"]
+    match:
+      - window_process: { regex: "zen" }
+
+  - run_once: true
+    commands: ["move --workspace C", "focus --workspace C"]
+    match:
+      - window_process: { regex: "wezterm-gui" }
+
+  - run_once: true
+    commands: ["move --workspace E", "focus --workspace E"]
+    match:
+      - window_process: { regex: "msedge" }
+
+  - run_once: true
+    commands: ["move --workspace V", "focus --workspace V"]
+    match:
+      - window_process: { regex: "devenv" }
+
+  - run_once: true
+    commands: ["move --workspace M", "focus --workspace M"]
+    match:
+      - window_process: { regex: "ms-teams" }
+
+  - run_once: true
+    commands: ["move --workspace N", "focus --workspace N"]
+    match:
+      - window_process: { regex: "Obsidian|Notepad" }
+
+  - run_once: true
+    commands: ["move --workspace W", "focus --workspace W"]
+    match:
+      - window_process: { regex: "olk|brave" }
+
+  - run_once: true
+    commands: ["move --workspace S", "focus --workspace S"]
+    match:
+      - window_process: { regex: "Spotify" }
+
+  - run_once: true
+    commands: ["move --workspace X", "focus --workspace X"]
+    match:
+      - window_process: { regex: "claude|Xmind" }
+
+  - run_once: true
+    commands: ["move --workspace A", "focus --workspace A"]
+    match:
+      - window_process: { not_regex: "Xmind|claude|firefox|qutebrowser|zen|Code|msedge|devenv|ms-teams|olk|brave|wezterm-gui|Obsidian|Notepad|Spotify|(?i)ssms" }
+
+binding_modes:
+  # When enabled, the focused window can be resized via arrow keys or HJKL.
+  - name: 'resize'
+    keybindings:
+      - commands: ['resize --width -2%']
+        bindings: ['h', 'left']
+      - commands: ['resize --width +2%']
+        bindings: ['l', 'right']
+      - commands: ['resize --height +2%']
+        bindings: ['k', 'up']
+      - commands: ['resize --height -2%']
+        bindings: ['j', 'down']
+      # Press enter/escape to return to default keybindings.
+      - commands: ['wm-disable-binding-mode --name resize']
+        bindings: ['escape', 'enter']
+
+keybindings:
+  # Shift focus in a given direction.
+  - commands: ['focus --direction left']
+    bindings: ['alt+h', 'alt+left']
+  - commands: ['focus --direction right']
+    bindings: ['alt+l', 'alt+right']
+  - commands: ['focus --direction up']
+    bindings: ['alt+k', 'alt+up']
+  - commands: ['focus --direction down']
+    bindings: ['alt+j', 'alt+down']
+
+  # Move focused window in a given direction.
+  - commands: ['move --direction left']
+    bindings: ['alt+shift+h', 'alt+shift+left']
+  - commands: ['move --direction right']
+    bindings: ['alt+shift+l', 'alt+shift+right']
+  - commands: ['move --direction up']
+    bindings: ['alt+shift+k', 'alt+shift+up']
+  - commands: ['move --direction down']
+    bindings: ['alt+shift+j', 'alt+shift+down']
+
+  - commands: ['wm-enable-binding-mode --name resize']
+    bindings: ['alt+r']
+
+  # Disables window management and all other keybindings until alt+shift+p is pressed again.
+  - commands: ['wm-toggle-pause']
+    bindings: ['alt+shift+p']
+
+  # Change tiling direction. This determines where new tiling windows will be inserted.
+  - commands: ['toggle-tiling-direction']
+    bindings: ['alt+y']
+
+  # Change the focused window to be floating.
+  - commands: ['toggle-floating --centered']
+    bindings: ['alt+shift+space']
+
+  # Change the focused window to be tiling.
+  - commands: ['toggle-tiling']
+    bindings: ['alt+t']
+
+  # Change the focused window to be fullscreen.
+  - commands: ['toggle-fullscreen']
+    bindings: ['alt+f']
+
+  # Minimize focused window.
+  - commands: ['toggle-minimized']
+    bindings: ['alt+z']
+
+  # Close focused window.
+  - commands: ['close']
+    bindings: ['alt+shift+q']
+
+  # Kill GlazeWM process safely.
+  - commands: ['wm-exit']
+    bindings: ['alt+shift+4']
+
+  # Re-evaluate configuration file.
+  - commands: ['wm-reload-config']
+    bindings: ['alt+shift+r']
+
+  # Redraw all windows.
+  - commands: ['wm-redraw']
+    bindings: ['alt+shift+5']
+
+  # Focus the next/previous active workspace defined in `workspaces` config.
+  - commands: ['focus --next-active-workspace']
+    bindings: ['alt+`']
+  - commands: ['focus --prev-active-workspace']
+    bindings: ['alt+=']
+
+  # Focus the workspace that last had focus.
+  - commands: ['focus --recent-workspace']
+    bindings: ['alt+tab']
+
+  # Change focus to a workspace defined in `workspaces` config.
+  - commands: ['focus --workspace A']
+    bindings: ['alt+a']
+  - commands: ['focus --workspace B']
+    bindings: ['alt+b']
+  - commands: ['focus --workspace C']
+    bindings: ['alt+c']
+  - commands: ['focus --workspace V']
+    bindings: ['alt+v']
+  - commands: ['focus --workspace D']
+    bindings: ['alt+d']
+  - commands: ['focus --workspace E']
+    bindings: ['alt+e']
+  - commands: ['focus --workspace G']
+    bindings: ['alt+g']
+  - commands: ['focus --workspace M']
+    bindings: ['alt+m']
+  - commands: ['focus --workspace N']
+    bindings: ['alt+n']
+  - commands: ['focus --workspace S']
+    bindings: ['alt+s']
+  - commands: ['focus --workspace X']
+    bindings: ['alt+x']
+  - commands: ['focus --workspace W']
+    bindings: ['alt+w']
+
+  # Move the focused window's parent workspace to a monitor in a given
+  # direction.
+  # - commands: ['move-workspace --direction left']
+  #   bindings: ['alt+shift+a']
+  # - commands: ['move-workspace --direction right']
+  #   bindings: ['alt+shift+f']
+  # - commands: ['move-workspace --direction up']
+  #   bindings: ['alt+shift+d']
+  # - commands: ['move-workspace --direction down']
+  #   bindings: ['alt+shift+s']
+
+  # Move focused window to a workspace defined in `workspaces` config.
+  - commands: ['move --workspace A', 'focus --workspace A']
+    bindings: ['alt+shift+a']
+  - commands: ['move --workspace B', 'focus --workspace B']
+    bindings: ['alt+shift+b']
+  - commands: ['move --workspace C', 'focus --workspace C']
+    bindings: ['alt+shift+c']
+  - commands: ['move --workspace V', 'focus --workspace V']
+    bindings: ['alt+shift+v']
+  - commands: ['move --workspace D', 'focus --workspace D']
+    bindings: ['alt+shift+d']
+  - commands: ['move --workspace E', 'focus --workspace E']
+    bindings: ['alt+shift+e']
+  - commands: ['move --workspace G', 'focus --workspace G']
+    bindings: ['alt+shift+g']
+  - commands: ['move --workspace M', 'focus --workspace M']
+    bindings: ['alt+shift+m']
+  - commands: ['move --workspace N', 'focus --workspace N']
+    bindings: ['alt+shift+n']
+  - commands: ['move --workspace S', 'focus --workspace S']
+    bindings: ['alt+shift+s']
+  - commands: ['move --workspace X', 'focus --workspace X']
+    bindings: ['alt+shift+x']
+  - commands: ['move --workspace W', 'focus --workspace W']
+    bindings: ['alt+shift+w']

@@ -18,3 +18,6 @@ nvim/.config/nvim/local/
 # Neovim vim.pack lockfile
 nvim-pack-lock.json
 __pycache__/
+
+# Windows binaries downloaded by scripts/Setup-Config.ps1 (not tracked)
+scripts/tools/
