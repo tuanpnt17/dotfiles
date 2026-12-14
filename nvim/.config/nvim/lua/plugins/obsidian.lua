@@ -27,6 +27,29 @@ require("obsidian").setup({
   ui = { enable = false },
 })
 
+for lhs, cmd in pairs({
+  n = "new",
+  o = "quick_switch",
+  s = "search",
+  t = "today",
+  y = "yesterday",
+  m = "tomorrow",
+  d = "dailies",
+  g = "tags",
+  b = "backlinks",
+  l = "links",
+  c = "toc",
+  T = "template",
+  r = "rename",
+  p = "paste_img",
+  x = "toggle_checkbox",
+}) do
+  vim.keymap.set("n", "<leader>o" .. lhs, "<cmd>Obsidian " .. cmd .. "<cr>", { desc = "Obsidian " .. cmd })
+end
+vim.keymap.set("x", "<leader>ol", ":Obsidian link<cr>", { desc = "Obsidian link" })
+vim.keymap.set("x", "<leader>on", ":Obsidian link_new<cr>", { desc = "Obsidian link_new" })
+vim.keymap.set("x", "<leader>oe", ":Obsidian extract_note<cr>", { desc = "Obsidian extract_note" })
+
 -- render-markdown.nvim
 require("render-markdown").setup({
   completions = {

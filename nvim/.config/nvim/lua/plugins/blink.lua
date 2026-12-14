@@ -23,6 +23,7 @@ require("blink.cmp").setup({
     default = {
       "lsp",
       "path",
+      "snippets",
       "buffer",
       "ripgrep",
       "easy-dotnet",

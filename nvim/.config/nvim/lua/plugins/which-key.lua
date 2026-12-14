@@ -9,6 +9,7 @@ wk.add({
   { "<leader>e", group = "Diagnostics" },
   { "<leader>f", group = "Find/Format" },
   { "<leader>g", group = "Git" },
+  { "<leader>o", group = "Obsidian" },
   { "<leader>p", group = "Pack" },
   { "<leader>s", group = "Split/Symbols" },
   { "<leader>u", group = "Toggle" },

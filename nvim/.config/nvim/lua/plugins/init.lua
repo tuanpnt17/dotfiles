@@ -13,7 +13,6 @@ vim.pack.add({
   "https://github.com/lukas-reineke/indent-blankline.nvim",
   "https://github.com/folke/zen-mode.nvim",
   "https://github.com/folke/which-key.nvim",
-  "https://github.com/sphamba/smear-cursor.nvim",
 
   -- LSP, completion, and formatting
   "https://github.com/neovim/nvim-lspconfig",
@@ -24,6 +23,7 @@ vim.pack.add({
   "https://github.com/rachartier/tiny-code-action.nvim",
   { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("^1") },
   "https://github.com/saghen/blink.lib",
+  "https://github.com/rafamadriz/friendly-snippets",
   "https://github.com/mikavilpas/blink-ripgrep.nvim",
 
   -- Syntax and editing
@@ -69,7 +69,6 @@ require("plugins.snacks")
 require("plugins.lsp")
 require("plugins.treesitter")
 require("plugins.colorscheme")
-require("plugins.smear-cursor")
 require("plugins.oil")
 require("plugins.fold")
 require("plugins.git")

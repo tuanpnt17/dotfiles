@@ -7,6 +7,14 @@ require("catppuccin").setup({
     transparent = true,
     solid = false,
   },
+  custom_highlights = function(c)
+    local darken = require("catppuccin.utils.colors").darken
+    local hl = {}
+    for i, name in ipairs({ "red", "peach", "yellow", "green", "sapphire", "lavender" }) do
+      hl["RenderMarkdownH" .. i .. "Bg"] = { bg = darken(c[name], 0.15, c.base) }
+    end
+    return hl
+  end,
 })
 
 require("everforest").setup({
