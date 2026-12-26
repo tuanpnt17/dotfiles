@@ -8,6 +8,12 @@ else
   export EDITOR='nvim'
 fi
 
+# ==== Theme ====
+# ANSI palette written by nvim on :colorscheme. Inside tmux the outer terminal
+# already has it.
+export FZF_DEFAULT_OPTS="--layout=reverse --color=16"
+[[ -t 1 && -z $TMUX && -r ~/.local/state/nvim/theme.osc ]] && cat ~/.local/state/nvim/theme.osc
+
 # ==== Dotnet ====
 export DOTNET_ROOT=/usr/share/dotnet  # pacman dotnet-sdk
 export PATH=$PATH:$HOME/.dotnet/tools
