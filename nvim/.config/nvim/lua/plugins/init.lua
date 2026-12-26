@@ -1,3 +1,11 @@
+vim.api.nvim_create_autocmd("PackChanged", {
+  callback = function(ev)
+    if ev.data.spec.name == "nvim-treesitter" and ev.data.kind == "update" then
+      vim.schedule(function() require("nvim-treesitter").update() end)
+    end
+  end,
+})
+
 vim.pack.add({
   -- File navigation
   "https://github.com/stevearc/oil.nvim",
@@ -8,6 +16,9 @@ vim.pack.add({
   -- Appearance
   { src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
   "https://github.com/neanias/everforest-nvim",
+  "https://github.com/folke/tokyonight.nvim",
+  { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
+  "https://github.com/rebelot/kanagawa.nvim",
   "https://github.com/nvim-lualine/lualine.nvim",
   "https://github.com/b0o/incline.nvim",
   "https://github.com/lukas-reineke/indent-blankline.nvim",

@@ -35,5 +35,5 @@ Personal Neovim configuration. Runs on Arch Linux desktop and WSL2 (Windows clip
 
 ## Important
 - Clipboard: copy via OSC52 (terminal escape, no process spawn — needs tmux `allow-passthrough on` + `set-clipboard on`), paste via `win32yank.exe -o`. Do not swap the paste side for a Linux tool (`wl-copy`/`xclip`) — benchmarked slower and it breaks outside WSLg.
-- Require order in `lua/plugins/init.lua` is load order: `plugins.buffer` reads the catppuccin palette, so it must stay after `plugins.colorscheme`.
+- Colorschemes live in `lua/plugins/colorscheme.lua`. Entries in `schemes` must equal the `vim.g.colors_name` the theme sets, or the saved choice (`stdpath("state")/colorscheme`) is ignored on restart. Don't read one theme's palette in other modules; link to highlight groups so `<leader>uc` switching works.
 - This repo IS the live `~/.config/nvim`. Changes take effect on next launch — there is no build step.

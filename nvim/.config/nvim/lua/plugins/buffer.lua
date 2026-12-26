@@ -1,9 +1,7 @@
-local c = require("catppuccin.palettes").get_palette()
-
 require("incline").setup({
   highlight = {
     groups = {
-      InclineNormal = { guibg = c.pink, guifg = c.base },
+      InclineNormal = { group = "IncSearch", default = true },
       InclineNormalNC = "Pmenu",
     },
   },

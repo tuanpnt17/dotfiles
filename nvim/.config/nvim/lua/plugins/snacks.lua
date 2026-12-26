@@ -9,6 +9,14 @@ require("snacks").setup({
   lazygit = {
     win = { border = "rounded" },
   },
+
+  picker = {
+    sources = {
+      explorer = {
+        layout = { layout = { position = "right" } },
+      },
+    },
+  },
 })
 
 vim.keymap.set("n", "<leader>E", function()
@@ -18,6 +26,7 @@ end, { desc = "File explorer" })
 vim.keymap.set("n", "<leader>.", function()
   require("snacks").scratch()
 end, { desc = "Toggle scratch buffer" })
+
 vim.keymap.set("n", "<leader>bs", function()
   require("snacks").scratch.select()
 end, { desc = "Select scratch buffer" })
@@ -29,6 +38,7 @@ vim.keymap.set("n", "<leader>gg", function()
   end
   require("snacks").lazygit()
 end, { desc = "Lazygit" })
+
 vim.keymap.set("n", "<leader>gl", function()
   if vim.fn.executable("lazygit") == 0 then
     vim.notify("Lazygit is not installed yet", vim.log.levels.WARN)
