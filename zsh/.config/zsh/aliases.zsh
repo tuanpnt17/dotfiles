@@ -26,3 +26,4 @@ alias noskip='git ls-files -v | grep '^S' | cut -c3- | tr '\n' '\0' | xargs -0 g
 
 # ==== Agents ====
 alias cl='claude'
+alias mdclip="nvim +'put +' +'set ft=markdown'"

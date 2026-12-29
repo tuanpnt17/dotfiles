@@ -50,6 +50,7 @@ vim.api.nvim_create_autocmd("ColorScheme", {
     vim.api.nvim_set_hl(0, "@lsp.type.recordClass", { link = "@lsp.type.class" })
     vim.api.nvim_set_hl(0, "@lsp.type.recordStruct", { link = "@lsp.type.struct" })
     vim.api.nvim_set_hl(0, "@lsp.type.delegate", { link = "@lsp.type.class" })
+    vim.api.nvim_set_hl(0, "@lsp.type.controlKeyword", { link = "@lsp.type.keyword" })
     vim.fn.writefile({ ev.match }, state_file)
   end,
 })

@@ -31,7 +31,7 @@ Personal Neovim configuration. Runs on Arch Linux desktop and WSL2 (Windows clip
 ## Key bindings
 - Leader is `<Space>`.
 - `<leader>pu` — update plugins (`vim.pack.update`); `<leader>pc` — clean unused (`functions.pack_clean`).
-- `<leader>w` save all; `<leader>bd` delete buffer keeping the window.
+- `<leader>w` save all; `<leader>bd` delete buffer keeping the window; `<leader>bo` delete all other buffers.
 
 ## Important
 - Clipboard: copy via OSC52 (terminal escape, no process spawn — needs tmux `allow-passthrough on` + `set-clipboard on`), paste via `win32yank.exe -o`. Do not swap the paste side for a Linux tool (`wl-copy`/`xclip`) — benchmarked slower and it breaks outside WSLg.

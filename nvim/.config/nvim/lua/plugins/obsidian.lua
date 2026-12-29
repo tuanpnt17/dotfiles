@@ -57,6 +57,7 @@ require("render-markdown").setup({
     blink = { enabled = true },
   },
   win_options = { conceallevel = { rendered = 2 } },
+  code = { border = "thin" },
 })
 
 -- markdown-preview.nvim
