@@ -5,7 +5,7 @@ require("incline").setup({
       InclineNormalNC = "Pmenu",
     },
   },
-  window = { margin = { vertical = 0, horizontal = 0 } },
+  window = { zindex = 20, margin = { vertical = 0, horizontal = 0 } },
   hide = {
     cursorline = true,
   },

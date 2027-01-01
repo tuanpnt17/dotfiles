@@ -10,14 +10,8 @@ require("zen-mode").setup({
     },
   },
   plugins = {
-    gitsigns = true,
     tmux = { enabled = false },
-    kitty = {
-      enabled = false,
-      font = "+4",
-    },
-    wezterm = { enabled = false, font = "+2" },
-    twilight = { enabled = false },
+    twilight = { enabled = true },
   },
 })
 

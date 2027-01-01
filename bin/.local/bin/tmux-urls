@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Pick a URL visible in the current pane and open it. Rows are "Title (url)"
+# for hyperlinks (OSC 8, e.g. links concealed by nvim's render-markdown), else "url".
+set -euo pipefail
+
+# On WSL skip xdg-open -> wslview: it takes ~1s to start, rundll32 ~50ms
+open=(/mnt/c/Windows/System32/rundll32.exe url.dll,FileProtocolHandler)
+[ -x "${open[0]}" ] || open=(xdg-open)
+
+tmux capture-pane -peJ | perl -CSD -Mutf8 -ne '
+  s/\e\[[0-9;:]*m//g;    # drop colours
+  while (m{\e\]8;[^;]*;(https?://[^\e]+)\e\\([^\e]*)|(https?://[^\]\s[:cntrl:]<>()"│]*[^\]\s[:cntrl:]<>()"│.,;:])}g) {
+    my ($url, $title) = ($1 // $3, $2 // "");
+    $title = $1 if $title =~ /^\[(.*?)\]\(/;    # cursor line shows raw [title](url
+    $title =~ s/^\s+|\s+$//g;
+    push @urls, $url unless exists $title{$url};
+    $title{$url} ||= $title =~ m{^https?://} ? "" : $title;
+  }
+  END { print $title{$_} ? "$title{$_} ($_)\n" : "$_\n" for reverse @urls }
+' | fzf --prompt='url> ' | sed -E 's/^.* \((.*)\)$/\1/' | xargs -r -d '\n' setsid -f "${open[@]}" >/dev/null 2>&1

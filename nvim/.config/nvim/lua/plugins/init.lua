@@ -23,6 +23,7 @@ vim.pack.add({
   "https://github.com/b0o/incline.nvim",
   "https://github.com/lukas-reineke/indent-blankline.nvim",
   "https://github.com/folke/zen-mode.nvim",
+  "https://github.com/folke/twilight.nvim",
   "https://github.com/folke/which-key.nvim",
 
   -- LSP, completion, and formatting
@@ -96,6 +97,7 @@ require("plugins.fidget")
 require("plugins.dap")
 require("plugins.indent")
 require("plugins.zen")
+require("plugins.twilight")
 require("plugins.dotnet")
 require("plugins.rust")
 require("plugins.java")
